@@ -85,7 +85,7 @@ const firebaseConfig={apiKey:"AIzaSyD6pPRpSQj2L0OIOB5icVDrXmH-qoNDNtY",authDomai
 let firebaseOK=false,firebaseLoading=false;
 function loadFirebase(cb){if(firebaseOK){cb&&cb(true);return}if(firebaseLoading){setTimeout(()=>loadFirebase(cb),300);return}firebaseLoading=true;let s1=document.createElement('script');s1.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";s1.onload=()=>{let s2=document.createElement('script');s2.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js";s2.onload=()=>{try{firebase.initializeApp(firebaseConfig);firebaseOK=true}catch(e){}firebaseLoading=false;cb&&cb(true)};document.head.appendChild(s2)};document.head.appendChild(s1)}
 function showGgErr(m){let e=document.getElementById('ggErr');if(e){e.style.display='block';e.innerText=m}}
-function showLogin(){let l=document.getElementById('loginPage');if(l)l.classList.remove('hidden')}
+function showLogin(){let l=document.getElementById('loginPage');if(l){l.classList.remove('hidden');l.style.display='block'}}
 function hideLogin(){let l=document.getElementById('loginPage');if(l){l.classList.add('hidden');l.style.display='none'}try{history.pushState({page:'home'},'','./')}catch(e){}}
 function skipLogin(){hideLogin();showToast("👀 Guest Mode - Login charai dekhte parba")}
 function checkSavedLogin(){let u=null;try{u=JSON.parse(localStorage.getItem("ut_user")||"null")}catch(e){}if(u&&u.phone){hideLogin();setBal(getBal());updateCoinUI();renderTop();updateResellerUI();return true}return false}
