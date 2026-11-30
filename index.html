@@ -154,6 +154,5 @@ function updateAddPaySteps(){let el=document.getElementById('addPaySteps');if(!e
 function addMoney(){let trx=(document.getElementById('addTrx').value||"").trim().toUpperCase();if(curAddAmt<100){alert("Minimum 100 Tk");return}if(!/^[A-Z0-9]{8,12}$/.test(trx)){alert("❌ Vul TrxID! 8-12 digit dao");return}let u=getUser();let o=JSON.parse(localStorage.getItem("ut_orders")||"[]");o.unshift({game:"Add Money",pkg:"Wallet Topup",price:curAddAmt,phone:u?u.phone:'Guest',name:u?showName(u):'Guest',status:"Pending",trx:trx});localStorage.setItem("ut_orders",JSON.stringify(o));closeModal('addPayModal');showSuccessPop("Add Money Request<br>৳"+curAddAmt+" - TrxID: "+trx)}
 function showSuccessPop(txt){document.getElementById('successTxt').innerHTML=txt;document.getElementById('successPop').classList.add('open')}
 function closeSuccessPop(){document.getElementById('successPop').classList.remove('open')}
-// INIT - EI TA AGE CHILO NA, EIJONNO GAME ASTO NA
 renderCats();renderGames();renderTop();loadRealIcons();loadFirebase(()=>{});
 </script></body></html>
